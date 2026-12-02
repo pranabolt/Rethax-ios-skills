@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  App Store screenshot frame. Replace the {{...}} values. Render at exactly
+  {{WIDTH}}x{{HEIGHT}} with headless Chrome (see specs.md), then remove alpha.
+  The caption comes from story.md / aso-brief.md: short, true, in the user's words.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: {{WIDTH}}px; height: {{HEIGHT}}px; overflow: hidden; }
+  body {
+    background: {{BACKGROUND}};
+    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .caption {
+    margin-top: calc({{HEIGHT}}px * 0.06);
+    width: 84%;
+    text-align: center;
+    color: {{TEXT}};
+    font-weight: 700;
+    font-size: calc({{WIDTH}}px * 0.075);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    margin-top: calc({{HEIGHT}}px * 0.012);
+    color: {{TEXT_SECONDARY}};
+    font-size: calc({{WIDTH}}px * 0.04);
+    font-weight: 500;
+    text-align: center;
+    width: 80%;
+  }
+  .device {
+    margin-top: calc({{HEIGHT}}px * 0.045);
+    width: 78%;
+    border-radius: calc({{WIDTH}}px * 0.085);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    border: calc({{WIDTH}}px * 0.012) solid #111;
+  }
+  .device img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="caption">{{CAPTION}}</div>
+  <div class="sub">{{SUBCAPTION}}</div>
+  <div class="device"><img src="{{RAW_SCREENSHOT_ABSOLUTE_PATH}}" alt=""></div>
+</body>
+</html>
